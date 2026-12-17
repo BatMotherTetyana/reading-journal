@@ -1,0 +1,12 @@
+{
+    "name": "study/reading",
+    "type": "project",
+    "require": {
+        "php": "^8.3",
+        "laravel/framework": "^13.17"
+    },
+    "autoload": {
+        "psr-4": { "App\\": "app/" }
+    },
+    "config": { "platform": { "php": "8.3.0" } }
+}

@@ -1,0 +1,18 @@
+services:
+  app:
+    image: composer:2
+    working_dir: /app
+    ports:
+      - "127.0.0.1:8091:8000"
+    volumes:
+      - .:/app
+      - dependencies:/app/vendor
+    command: >
+      sh -ec "mkdir -p bootstrap/cache storage/framework/views storage/framework/sessions storage/logs &&
+      composer install --no-interaction --prefer-dist &&
+      if [ ! -f .env ]; then cp .env.example .env && php artisan key:generate; fi &&
+      touch database/database.sqlite &&
+      php artisan migrate --force &&
+      exec php -S 0.0.0.0:8000 -t public public/index.php"
+volumes:
+  dependencies:
